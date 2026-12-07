@@ -24,4 +24,4 @@ pgdata/
 *.sqlite3
 
 # Private working notes (do not commit)
-Agent.md
+CLAUDE.local.md
