@@ -7,10 +7,8 @@ The backend is kept offline between demos to avoid paying for idle infrastructur
 
 ## Demo
 
-<!-- TODO: replace with your GIF (docs/demo.gif) -->
 ![Demo of the return agent](docs/demo.gif)
 
-<!-- TODO: replace the link with your video URL -->
 [▶ Watch the full demo video](https://youtu.be/-e05KG7Jw30)
 
 The video is recorded against the local Docker Compose setup. The same code runs on AWS (see [Deployed on AWS](#deployed-on-aws)).
@@ -78,8 +76,6 @@ The graph pauses (`interrupt`) at three points: the order ID question, the retur
 ## Deployed on AWS
 
 The backend was deployed and verified end to end, then torn down. These screenshots are from that deployment.
-
-<!-- TODO: add your screenshots to docs/screenshots/ and keep or rename the paths below -->
 
 | | |
 |---|---|
