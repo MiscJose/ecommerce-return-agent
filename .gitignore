@@ -22,3 +22,6 @@ pgdata/
 
 # Langfuse / misc local state
 *.sqlite3
+
+# Private working notes (do not commit)
+Agent.md
