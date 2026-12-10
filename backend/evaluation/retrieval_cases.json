@@ -1,0 +1,20 @@
+[
+  {"id": 1, "product": "Bluetooth speaker", "question": "My speaker won't turn on at all, no lights, nothing.", "acceptable": ["Troubleshooting"]},
+  {"id": 2, "product": "Bluetooth speaker", "question": "It only plays for about 5 hours on a full charge. Is something wrong with it?", "acceptable": ["Battery"]},
+  {"id": 3, "product": "Bluetooth speaker", "question": "My phone can see the speaker but it keeps connecting to my friend's phone instead.", "acceptable": ["Bluetooth connection"]},
+  {"id": 4, "product": "Bluetooth speaker", "question": "Can I use two of these together for left and right sound?", "acceptable": ["Stereo pairing"]},
+  {"id": 5, "product": "Bluetooth speaker", "question": "The sound is crackly even when I turn it down.", "acceptable": ["Troubleshooting"]},
+  {"id": 6, "product": "Bluetooth speaker", "question": "I left it out in a rainstorm and now it's dead. Does the warranty cover that?", "acceptable": ["Limited warranty"]},
+  {"id": 7, "product": "Bluetooth speaker", "question": "Is it OK to use at a pool party if it gets splashed?", "acceptable": ["Using it outdoors", "Specifications"]},
+  {"id": 8, "product": "Bluetooth speaker", "question": "It slipped off my table onto tile and now the sound cuts out.", "acceptable": ["Limited warranty", "Using it outdoors", "Specifications"]},
+  {"id": 9, "product": "Bluetooth speaker", "question": "How long does a full charge take, and can I play music while it charges?", "acceptable": ["Charging"]},
+  {"id": 10, "product": "Bluetooth speaker", "question": "The blue light goes out while I'm playing music. Is it broken?", "acceptable": ["Status lights"]},
+  {"id": 11, "product": "Bluetooth speaker", "question": "How long is the manufacturer's coverage, and who do I contact?", "acceptable": ["Limited warranty"]},
+  {"id": 12, "product": "Bluetooth speaker", "question": "A friend offered to open it up and swap the battery for me. Can he?", "acceptable": ["Safety information", "Limited warranty"]},
+  {"id": 13, "product": "Bluetooth speaker", "question": "It got really hot and the case looks swollen.", "acceptable": ["Safety information"]},
+  {"id": 14, "product": "Bluetooth speaker", "question": "The person I'm calling says they can't hear me at all.", "acceptable": ["Phone calls"]},
+  {"id": 15, "product": "Bluetooth speaker", "question": "How do I clean off salt after the beach?", "acceptable": ["Care and cleaning"]},
+  {"id": 16, "product": "Bluetooth speaker", "question": "Does it work with Alexa or Google Assistant?", "acceptable": []},
+  {"id": 17, "product": "Bluetooth speaker", "question": "Can I get my shipping cost refunded?", "acceptable": []},
+  {"id": 18, "product": "Bluetooth speaker", "question": "Can I play music from a USB stick?", "acceptable": []}
+]
