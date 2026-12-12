@@ -2,9 +2,7 @@ CREATE TABLE users (
 
 	user_id serial primary key not null,
 	email_id text unique not null,
-	address text not null,
-	total_spend decimal (12,2),
-	VIP_status bool
+	address text not null
 );
 
 CREATE Table orders (
@@ -17,16 +15,22 @@ CREATE Table orders (
 CREATE Table order_items (
 	item_id serial primary key not null,
 	order_id int references orders(order_id) not null,
+	product_id int references products(product_id) not null,
 	item_price decimal (12,2) not null,
 	item_quantity int not null,
 	item_total_price decimal (12,2) not null
 );
 
-CREATE Table returns (
-	return_id serial primary key not null,
-	order_id int references orders(order_id) not null,
-	return_amount decimal (12,2) not null,
-	return_status text CHECK (return_status IN ('pending', 'accepted', 'denied')) not null,
-	return_reason text,
-	return_reason_category text 
+CREATE TABLE support_cases (
+	case_id serial PRIMARY KEY,
+	order_id int NOT NULL REFERENCES orders(order_id),
+	item_id int NOT NULL REFERENCES order_items(item_id),
+	outcome text NOT NULL CHECK (outcome IN ('resolved', 'return_approved', 'return_denied', 'unresolved')),
+	decided_by text NOT NULL CHECK (decided_by IN ('agent', 'code', 'manager')),
+	reason text,
+	misuse_type text CHECK (misuse_type IN ('liquid_damage', 'physical_damage', 'unauthorized_repair')),
+	evidence text,
+	cited_section_id int,
+	cited_heading text,
+	created_at timestamp NOT NULL DEFAULT now()
 );
