@@ -25,4 +25,5 @@ FROM (VALUES
   (5, 'Tablet'),
   (6, 'Robot vacuum')
 ) AS v(order_id, product_name)
-JOIN products p ON p.name = v.product_name;
+JOIN products p ON p.name = v.product_name
+ORDER BY v.order_id;
