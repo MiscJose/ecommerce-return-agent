@@ -3,16 +3,11 @@ import psycopg2
 
 from datetime import datetime, timedelta
 
-def check_window(order_date, vip_status):
-    latest_return_date = None
-    if vip_status:
-        latest_return_date = order_date + timedelta(days=60)
-    else:
-        latest_return_date = order_date + timedelta(days=30)
+from config import RETURN_WINDOW_DAYS
 
-    if datetime.now() <= latest_return_date:
-        return True
-    return False
+def check_window(order_date, now=None):
+    now = now or datetime.now()
+    return now <= order_date + timedelta(days=RETURN_WINDOW_DAYS)
 
 def find_order(order_id):
     conn, cur = None, None 
@@ -41,3 +36,20 @@ def find_order(order_id):
         if conn:
             conn.close()    
 
+def get_order_item(order_id):
+    conn = psycopg2.connect(os.getenv("DATABASE_URL"))
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "select i.item_id, i.product_id, i.item_price, p.name "
+                "from order_items i join products p on p.product_id = i.product_id "
+                "where i.order_id = %s order by i.item_id",
+                (order_id,),
+            )
+            row = cur.fetchone()
+    finally:
+        conn.close()
+    if row is None:
+        raise ValueError(f"order {order_id} has no item")
+    item_id, product_id, item_price, product_name = row
+    return {"item_id": item_id, "product_id": product_id, "product_name": product_name, "item_price": item_price}
