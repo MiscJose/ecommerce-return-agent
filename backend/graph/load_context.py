@@ -1,9 +1,9 @@
 from datetime import datetime
 
-from .state import ReturnState
+from .state import SupportState
 from helper import check_window, get_order_item
 
-def load_context(state: ReturnState) -> ReturnState:
+def load_context(state: SupportState) -> SupportState:
    order_date = state["order_date"]
    now = datetime.now()
 

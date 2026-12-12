@@ -13,7 +13,7 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.types import Command
 
 # Local
-from graph.state import default_return_state
+from graph.state import default_support_state
 from graph.build_graph import builder
 
 load_dotenv()
@@ -52,7 +52,7 @@ async def start_conversation(req: Request):
         thread_id = str(uuid4())
         # thread_id = 'state-0'
         config = {"configurable": {"thread_id": thread_id}}
-        result = await req.app.state.graph.ainvoke(default_return_state.copy(), config)
+        result = await req.app.state.graph.ainvoke(default_support_state.copy(), config)
         return {
             "thread_id": thread_id, 
             "question": result['__interrupt__'][0].value["question"], 

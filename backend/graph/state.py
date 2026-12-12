@@ -12,7 +12,7 @@ DecidedBy = Literal["agent", "code", "manager"]
 DenyCategory = Literal["liquid_damage", "physical_damage", "unauthorized_repair"]
 
 
-class ReturnState(TypedDict):
+class SupportState(TypedDict):
    # Set by order_finder and load_context (code)
    order_id: int | None
    order_date: datetime | None
@@ -42,7 +42,7 @@ class ReturnState(TypedDict):
    final_outcome: FinalOutcome | None
    decided_by: DecidedBy | None
 
-default_return_state = {
+default_support_state = {
    "order_id": None,
    "order_date": None,
    "item_id": None,

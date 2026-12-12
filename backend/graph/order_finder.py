@@ -1,10 +1,10 @@
-from .state import ReturnState
+from .state import SupportState
 from langgraph.types import interrupt
 from langchain.messages import HumanMessage, AIMessage
 
 from helper import find_order
 
-def order_finder(state: ReturnState) -> ReturnState:
+def order_finder(state: SupportState) -> SupportState:
 
    additional_kwargs = {"channel": "customer"}
    ai_msg = "What is your order id?"

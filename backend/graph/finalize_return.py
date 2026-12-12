@@ -1,9 +1,9 @@
-from .state import ReturnState
+from .state import SupportState
 from langchain.messages import AIMessage
 import os
 import psycopg2
 
-def finalize_return(state: ReturnState) -> ReturnState:
+def finalize_return(state: SupportState) -> SupportState:
    order_id, total_amount, status, return_reason, reason_category, auto_deny_reason = state["order_id"], state['total_amount'], state['status'], state.get('return_reason'), state.get('reason_category'), state.get('auto_deny_reason')
 
    conn, cur = None, None 

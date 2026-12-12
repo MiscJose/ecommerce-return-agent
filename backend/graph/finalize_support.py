@@ -1,4 +1,4 @@
-from .state import ReturnState
+from .state import SupportState
 from langchain.messages import AIMessage
 import os
 import psycopg2
@@ -26,7 +26,7 @@ def closing_message(final_outcome, decided_by, return_window, deny_category):
       return "The return window for this order has closed. We could not settle the problem here, so someone from our team will follow up with you about it."
    raise ValueError(f"unknown final_outcome: {final_outcome!r}")
 
-def finalize_support(state: ReturnState) -> ReturnState:
+def finalize_support(state: SupportState) -> SupportState:
    # Build the message first: a bad outcome must fail before anything is written.
    message = closing_message(state["final_outcome"], state["decided_by"], state["return_window"], state["deny_category"])
 

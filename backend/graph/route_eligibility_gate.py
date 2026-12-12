@@ -1,6 +1,6 @@
-from .state import ReturnState
+from .state import SupportState
 
-def route_eligibility_gate(state: ReturnState) -> str:
+def route_eligibility_gate(state: SupportState) -> str:
 
    return_reason = state.get('return_reason')
 

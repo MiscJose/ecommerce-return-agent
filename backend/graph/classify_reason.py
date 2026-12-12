@@ -1,4 +1,4 @@
-from .state import ReturnState
+from .state import SupportState
 from langchain.chat_models import init_chat_model
 import os
 
@@ -10,7 +10,7 @@ response_category = Literal["Changed Mind", "Defective", "Incorrect Items Delive
 class ResponseSchema(BaseModel):
     response_category: response_category
 
-def classify_reason(state: ReturnState) -> ReturnState:
+def classify_reason(state: SupportState) -> SupportState:
     return_reason = state['return_reason']
 
     try:

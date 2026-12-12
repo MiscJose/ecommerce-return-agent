@@ -1,4 +1,4 @@
-from .state import ReturnState
+from .state import SupportState
 from langgraph.graph import END, START, StateGraph
 
 from .order_finder import order_finder
@@ -11,7 +11,7 @@ from .finalize_return import finalize_return
 from .classify_reason import classify_reason
 
 
-builder = StateGraph(ReturnState)
+builder = StateGraph(SupportState)
 
 builder.add_node("order_finder", order_finder)
 builder.add_node("abandon_session", abandon_session)

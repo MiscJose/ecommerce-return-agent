@@ -1,8 +1,8 @@
-from .state import ReturnState
+from .state import SupportState
 from langgraph.types import interrupt
 from langchain.messages import AIMessage, HumanMessage
 
-def escalation_gate(state: ReturnState) -> ReturnState:
+def escalation_gate(state: SupportState) -> SupportState:
     order_id, reason_category, total_amount = state['order_id'], state['reason_category'], state['total_amount']
 
     if total_amount >= 150:
