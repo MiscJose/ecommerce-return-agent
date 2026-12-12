@@ -1,5 +1,7 @@
 # --- Business rules ---
 RETURN_WINDOW_DAYS = 30
+# Strictly over this price goes to the manager.
+MANAGER_PRICE_THRESHOLD = 300
 
 # --- Models ---
 EMBEDDING_MODEL = "text-embedding-3-small"
