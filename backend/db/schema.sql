@@ -25,7 +25,7 @@ CREATE TABLE support_cases (
 	outcome text NOT NULL CHECK (outcome IN ('resolved', 'return_approved', 'return_denied', 'unresolved')),
 	decided_by text NOT NULL CHECK (decided_by IN ('agent', 'code', 'manager')),
 	reason text,
-	misuse_type text CHECK (misuse_type IN ('liquid_damage', 'physical_damage', 'unauthorized_repair')),
+	deny_category text CHECK (deny_category IN ('liquid_damage', 'physical_damage', 'unauthorized_repair')),
 	evidence text,
 	cited_section_id int,
 	cited_heading text,
