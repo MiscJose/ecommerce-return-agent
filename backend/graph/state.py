@@ -26,6 +26,9 @@ class ReturnState(TypedDict):
    # One shared conversation list. The API returns only customer and manager messages.
    messages: Annotated[list[AnyMessage], add_messages]
 
+   # The customer's first answer to the agent, in their own words. Stored as support_cases.reason.
+   reason: str | None
+
    # Agent loop: one step is one model call
    step_count: int
 
@@ -49,6 +52,7 @@ default_return_state = {
    "days_elapsed": None,
    "return_window": None,
    "messages": [],
+   "reason": None,
    "step_count": 0,
    "agent_outcome": None,
    "evidence": None,
