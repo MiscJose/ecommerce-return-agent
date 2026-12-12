@@ -34,9 +34,9 @@ def finalize_support(state: ReturnState) -> ReturnState:
    try:
       with conn, conn.cursor() as cur:
          cur.execute(
-            "insert into support_cases (order_id, item_id, outcome, decided_by, reason, deny_category, evidence, cited_section_id, cited_heading) "
-            "values (%s, %s, %s, %s, %s, %s, %s, %s, (select heading from manual_sections where section_id = %s))",
-            (state["order_id"], state["item_id"], state["final_outcome"], state["decided_by"], state.get("reason"),
+            "insert into support_cases (order_id, item_id, outcome, decided_by, agent_outcome, reason, deny_category, evidence, cited_section_id, cited_heading) "
+            "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, (select heading from manual_sections where section_id = %s))",
+            (state["order_id"], state["item_id"], state["final_outcome"], state["decided_by"], state["agent_outcome"], state.get("reason"),
              state["deny_category"], state["evidence"], state["cited_section_id"], state["cited_section_id"]),
          )
    finally:

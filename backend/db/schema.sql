@@ -24,6 +24,7 @@ CREATE TABLE support_cases (
 	item_id int NOT NULL REFERENCES order_items(item_id),
 	outcome text NOT NULL CHECK (outcome IN ('resolved', 'return_approved', 'return_denied', 'unresolved')),
 	decided_by text NOT NULL CHECK (decided_by IN ('agent', 'code', 'manager')),
+	agent_outcome text NOT NULL CHECK (agent_outcome IN ('resolved', 'return', 'deny', 'unsure')),
 	reason text,
 	deny_category text CHECK (deny_category IN ('liquid_damage', 'physical_damage', 'unauthorized_repair')),
 	evidence text,
